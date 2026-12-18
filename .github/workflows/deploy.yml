@@ -1,7 +1,8 @@
 name: CD
 
 # Deploys to GitHub Pages only after CI passed on main.
-# Requires: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# configure-pages auto-enables Pages (build_type: workflow) on first run, so no
+# manual Settings > Pages setup is needed.
 on:
   workflow_run:
     workflows: [CI]
@@ -27,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Stage static site
         run: |
           mkdir -p public

@@ -27,6 +27,6 @@ npm test
 - **CD** (`.github/workflows/deploy.yml`): when CI succeeds on `main`, deploys the static
   site (`index.html` + `src/`) to GitHub Pages.
 
-One-time setup for deployments: **Settings → Pages → Build and deployment → Source →
-GitHub Actions**. The site publishes at `https://<owner>.github.io/<repo>/` after the
-first successful CD run on `main`.
+No manual setup needed: `configure-pages` auto-enables Pages on the first CD run.
+The site publishes at `https://<owner>.github.io/<repo>/` after the first successful
+CD run on `main`.
