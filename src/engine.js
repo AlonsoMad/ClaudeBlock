@@ -102,7 +102,7 @@ function applyCap(t){
   if(d.d&&!anchored)g.fx[t]=d.d*m.capDurationMult*(t==='C'?m.catchDurationMult:t==='H'?m.shrinkDurationMult:1);
   if(t==='M')split();else if(t==='B')g.shield=m.shieldHits;else if(t==='U'){g.lives++;sfx.life()}
   else if(t==='N')nuke();else if(t==='V')g.shots=[];else if(t==='O'){const pay=Math.round(filter('chipPayout',RUN.capsuleCoinPay,{source:'capsule'}));g.chips+=pay}else if(t==='D')g.dbl=true;else if(t==='K')g.key=true;
-  if(t==='H')sfx.bad();else if(t!=='U')sfx.power();
+  if(t==='H'&&!anchored)sfx.bad();else if(t!=='U')sfx.power();
   pop(g.p.x,g.p.y-24,anchored?'ANCHORED':d.n,c,18);addScore(50);burst(g.p.x,g.p.y,c,20,250,.5,3);
   fire('capsulePicked',t);
 }
