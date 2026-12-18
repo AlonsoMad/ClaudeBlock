@@ -1,0 +1,10 @@
+{
+  "name": "claudeblock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A thoughtful block breaker with a casino roguelike run loop. No runtime dependencies; tooling scripts only.",
+  "scripts": {
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node scripts/check-syntax.mjs && node scripts/smoke.mjs"
+  }
+}
